@@ -24,7 +24,8 @@ class PIDController:
     def compute(self, setpoint: float, measured: float, dt: float) -> float:
         error = setpoint - measured
         derivative = (error - self.prev_error) / dt if dt > 0 else 0.0
-        candidate_integral = self.integral + (error * dt)
+        delta_integral = (error * dt) if dt > 0 else 0.0
+        candidate_integral = self.integral + delta_integral
 
         raw_output = (
             (self.kp * error)

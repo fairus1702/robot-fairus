@@ -8,3 +8,5 @@ __pycache__/
 *.db3
 .env
 .vscode/
+.venv/
+results/
